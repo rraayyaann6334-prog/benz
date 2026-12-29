@@ -1,0 +1,1031 @@
+:root {
+  --bg-main: #f7f7f7;
+  --bg-white: #ffffff;
+  --bg-secondary: #eaeaea;
+  --bg-dark: #111111;
+
+  --ink-primary: #191919;
+  --ink-secondary: #777777;
+  --ink-on-dark: #f7f7f7;
+  --ink-muted-dark: #9e9e9e;
+
+  --border-hairline: #d5d5d5;
+  --border-dark: #2c2c2c;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
+
+  --max-width: 1360px;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --space-section: clamp(4rem, 7vw, 7rem);
+}
+
+.swiss-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.swiss-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.swiss-title-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.4vw, 5.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.swiss-title-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.6vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.swiss-title-md {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.swiss-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 42rem;
+}
+
+.swiss-body {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.swiss-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-hairline);
+}
+
+.swiss-text-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-primary);
+  padding-bottom: 0.28rem;
+}
+
+.swiss-text-link:hover {
+  color: var(--ink-secondary);
+  border-bottom-color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   HEADER NAVIGATION
+   ========================================================================== */
+.site-header {
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.home-hero-shell {
+  background-color: #000000;
+}
+
+.site-header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-wordmark {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.site-nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav-link:hover,
+.site-nav-link--active {
+  color: var(--ink-primary);
+  border-bottom-color: var(--ink-primary);
+}
+
+.site-menu-toggle {
+  display: none;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.site-mobile-nav {
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-white);
+  padding: 1rem var(--gutter) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   HOME PAGE — HERO & EDITORIALCHAPTERS
+   ========================================================================== */
+.home-hero {
+  background-color: var(--bg-main);
+  padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  padding-bottom: var(--space-section);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.home-hero-copy {
+  max-width: 56rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.home-hero-copy .swiss-lead {
+  margin-top: 1.35rem;
+}
+
+.home-hero-frame {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-hairline);
+}
+
+.home-hero-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.editorial-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.editorial-caption-bar strong {
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.editorial-band {
+  padding: var(--space-section) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.editorial-band--white {
+  background-color: var(--bg-white);
+}
+
+.editorial-band--grey {
+  background-color: var(--bg-secondary);
+}
+
+.editorial-band--dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  border-bottom-color: var(--border-dark);
+}
+
+.editorial-band--dark .swiss-eyebrow {
+  color: var(--ink-muted-dark);
+}
+
+.editorial-band--dark .swiss-title-lg,
+.editorial-band--dark .swiss-title-md {
+  color: var(--ink-on-dark);
+}
+
+.editorial-band--dark .swiss-body {
+  color: var(--ink-muted-dark);
+}
+
+.editorial-band--dark .swiss-text-link {
+  color: var(--ink-on-dark);
+  border-bottom-color: var(--ink-on-dark);
+}
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.chapter-head-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+/* Asymmetric image spreads on Home */
+.asymmetric-spread {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.asymmetric-spread--reverse {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.editorial-figure {
+  margin: 0;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+}
+
+.editorial-band--dark .editorial-figure {
+  background-color: #191919;
+  border-color: var(--border-dark);
+}
+
+.editorial-figure-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.editorial-figure-caption {
+  padding: 0.95rem 1.15rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.editorial-band--dark .editorial-figure-caption {
+  border-top-color: var(--border-dark);
+  color: var(--ink-muted-dark);
+}
+
+.editorial-figure-caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.25rem;
+}
+
+.editorial-band--dark .editorial-figure-caption strong {
+  color: var(--ink-on-dark);
+}
+
+.paired-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ==========================================================================
+   COLLECTION PAGE & VEHICLE PLATES
+   ========================================================================== */
+.page-header-band {
+  background-color: var(--bg-main);
+  padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(2.25rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.page-header-band .swiss-lead {
+  margin-top: 1rem;
+}
+
+.era-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.era-filter-btn {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+  padding: 0.6rem 1.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.era-filter-btn--active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-white);
+}
+
+.collection-group {
+  padding: var(--space-section) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.collection-group--white {
+  background-color: var(--bg-white);
+}
+
+.collection-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.collection-plates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.vehicle-plate {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+}
+
+.collection-group--white .vehicle-plate {
+  background-color: var(--bg-main);
+}
+
+.vehicle-plate-media {
+  background-color: var(--bg-dark);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vehicle-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vehicle-plate-media--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.vehicle-plate-media--portrait .vehicle-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.vehicle-plate-media--landscape {
+  aspect-ratio: 16 / 10;
+}
+
+.vehicle-plate-media--landscape .vehicle-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.vehicle-plate-body {
+  padding: 1.5rem;
+}
+
+.vehicle-plate-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 0.55rem;
+}
+
+.vehicle-plate-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.6rem;
+}
+
+.vehicle-plate-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.vehicle-plate-cta {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   VEHICLE DETAIL MONOGRAPH (/collection/:id)
+   ========================================================================== */
+.breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 2rem;
+}
+
+.breadcrumb-bar a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.breadcrumb-bar a:hover {
+  color: var(--ink-primary);
+}
+
+.study-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.study-hero-grid--landscape {
+  grid-template-columns: 1fr;
+}
+
+.study-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.study-hero-photo-frame {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+}
+
+.study-hero-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.study-editorial-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.study-column h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.study-specs-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.study-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.study-spec-table tr {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.study-spec-table th {
+  padding: 0.95rem 1rem 0.95rem 0;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  width: 42%;
+}
+
+.study-spec-table td {
+  padding: 0.95rem 0;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.study-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+/* ==========================================================================
+   INSIDE MERCEDES (INTERIORS) & DESIGN DETAILS
+   ========================================================================== */
+.interior-study-row {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.editorial-band--dark .interior-study-row {
+  border-bottom-color: var(--border-dark);
+}
+
+.interior-study-row:last-child {
+  border-bottom: 0;
+}
+
+.material-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.material-tag {
+  border: 1px solid var(--border-hairline);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.editorial-band--dark .material-tag {
+  border-color: var(--border-dark);
+  color: var(--ink-muted-dark);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.detail-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-hairline);
+}
+
+.detail-card-body {
+  padding: 1.5rem;
+}
+
+.detail-card-body h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.65rem;
+}
+
+/* ==========================================================================
+   HERITAGE & CHRONOLOGY
+   ========================================================================== */
+.heritage-entry {
+  display: grid;
+  grid-template-columns: 0.35fr 0.85fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  align-items: start;
+}
+
+.heritage-entry:last-child {
+  border-bottom: 0;
+}
+
+.heritage-year {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  color: var(--ink-primary);
+}
+
+.heritage-chassis {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.heritage-significance {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   EDITORIAL FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem 3rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.site-footer-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.site-footer-note {
+  max-width: 34rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-muted-dark);
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-content: start;
+  justify-content: flex-end;
+}
+
+.site-footer-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.site-footer-links a:hover {
+  color: var(--ink-muted-dark);
+}
+
+.site-footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  font-size: 0.74rem;
+  color: var(--ink-muted-dark);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .chapter-head,
+  .asymmetric-spread,
+  .asymmetric-spread--reverse,
+  .study-hero-grid,
+  .study-specs-layout,
+  .interior-study-row,
+  .site-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .study-editorial-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .heritage-entry {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer-links {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    display: none;
+  }
+
+  .site-menu-toggle {
+    display: inline-block;
+  }
+
+  .collection-plates-grid,
+  .study-editorial-columns,
+  .study-gallery-grid,
+  .details-grid,
+  .heritage-entry {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   THE AMG EXPERIENCE (/amg-experience)
+   Isolated pure-black scroll-controlled showroom sequence
+   ========================================================================== */
+.amg-exp-page {
+  background-color: #000000;
+  color: #f5f5f5;
+}
+
+.amg-exp-opening {
+  min-height: 92dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  text-align: center;
+  background-color: #000000;
+  border-bottom: 1px solid #222222;
+}
+
+.amg-exp-open-inner {
+  max-width: 52rem;
+}
+
+.amg-exp-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #a5a5a5;
+  margin-bottom: 1.25rem;
+}
+
+.amg-exp-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.04;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.amg-exp-sub {
+  font-size: clamp(0.82rem, 1.3vw, 1.05rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #c0c0c0;
+  margin-bottom: 3rem;
+}
+
+.amg-exp-cue {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  color: #888888;
+  border-top: 1px solid #333333;
+  padding-top: 1rem;
+}
+
+.amg-exp-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  background-color: #000000;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+}
+
+.amg-exp-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background-color: #000000;
+}
+
+.amg-exp-video {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.amg-exp-error {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  background-color: #141414;
+  border: 1px solid #444444;
+  color: #f5f5f5;
+  font-size: 0.85rem;
+}
+
+.amg-exp-hud {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  max-width: min(88vw, 25rem);
+  z-index: 4;
+}
+
+.amg-exp-hud-card {
+  background-color: rgba(10, 10, 10, 0.84);
+  border: 1px solid rgba(192, 192, 192, 0.22);
+  padding: 1.2rem 1.35rem;
+}
+
+.amg-exp-hud-code {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a5a5a5;
+  margin-bottom: 0.45rem;
+}
+
+.amg-exp-hud-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.amg-exp-hud-detail {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #b5b5b5;
+  margin-bottom: 0.9rem;
+}
+
+.amg-exp-progress-track {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.amg-exp-progress-fill {
+  height: 100%;
+  background-color: #f5f5f5;
+}
+
+.amg-exp-reduced-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.amg-exp-ending {
+  min-height: 82dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--gutter);
+  text-align: center;
+  background-color: #050505;
+  border-top: 1px solid #222222;
+}
+
+.amg-exp-ending-inner {
+  max-width: 46rem;
+}
+
+.amg-exp-ending-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.amg-exp-ending-sub {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: #a5a5a5;
+  margin-bottom: 2.25rem;
+}
+
+.amg-exp-cta {
+  display: inline-block;
+  border: 1px solid #c0c0c0;
+  padding: 0.9rem 1.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: #111111;
+}
+
+.amg-exp-cta:hover {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+@media (max-width: 720px) {
+  .amg-exp-hud {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}

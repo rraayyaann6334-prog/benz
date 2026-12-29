@@ -1,0 +1,495 @@
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background-color: #000000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-layer--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hero-layer--logo {
+  z-index: 5;
+  will-change: opacity, visibility;
+}
+
+.hero-layer--overlay {
+  z-index: 4;
+  display: block;
+  padding: 0;
+  background-color: transparent;
+  will-change: opacity, visibility;
+}
+
+.hero-layer--final {
+  z-index: 3;
+  display: block;
+  padding: 0;
+  will-change: opacity, visibility;
+}
+
+.hero-layer--video {
+  z-index: 2;
+  display: block;
+  padding: 0;
+  will-change: opacity, visibility;
+}
+
+.hero-logo-frame {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.hero-logo {
+  width: auto;
+  height: auto;
+  max-width: min(82vw, 960px);
+  max-height: 80dvh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-logo-shine-idle,
+.hero-logo-shine-scroll {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(225, 238, 255, 0.34) 49%,
+    rgba(255, 255, 255, 0.52) 51%,
+    rgba(225, 238, 255, 0.24) 54%,
+    transparent 66%
+  );
+  mix-blend-mode: color-dodge;
+}
+
+.hero-logo-shine-idle {
+  animation: hero-logo-metallic-sweep 5.5s ease-in-out infinite;
+}
+
+@keyframes hero-logo-metallic-sweep {
+  0%,
+  20% {
+    transform: translateX(-115%);
+  }
+  58%,
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.hero-final-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  background-color: #000000;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-overlay-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 4vw, 3.5rem);
+  pointer-events: none;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.hero-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.hero-brand-star {
+  width: clamp(1.5rem, 2.2vw, 2rem);
+  height: clamp(1.5rem, 2.2vw, 2rem);
+  opacity: 0;
+}
+
+.hero-brand-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.hero-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.hero-nav-link {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.25rem;
+  color: transparent;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.hero-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.75);
+  transform: scaleX(0);
+  transition: transform 200ms ease;
+}
+
+.hero-nav-link:hover::after,
+.hero-nav-link:focus-visible::after,
+.hero-nav-link--active::after {
+  transform: scaleX(1);
+}
+
+.hero-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.hero-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: transparent;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.hero-icon-btn:hover,
+.hero-icon-btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hero-icon-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: 0;
+}
+
+.hero-search-bar {
+  position: absolute;
+  top: clamp(3.75rem, 7vw, 4.75rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  width: min(88vw, 20rem);
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.hero-search-input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  background-color: rgba(10, 10, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.hero-search-input::placeholder {
+  color: rgba(243, 244, 246, 0.5);
+}
+
+.hero-drawer-nav {
+  position: absolute;
+  top: clamp(3.75rem, 7vw, 4.75rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  background-color: rgba(10, 10, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.hero-drawer-link {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  text-align: right;
+  color: rgba(243, 244, 246, 0.8);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.hero-drawer-link--active,
+.hero-drawer-link:hover {
+  color: #ffffff;
+}
+
+.hero-spec-panel {
+  position: absolute;
+  bottom: clamp(4.25rem, 9vh, 5.5rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  width: min(88vw, 22rem);
+  padding: 1rem 1.25rem;
+  background-color: rgba(8, 9, 12, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  color: #f3f4f6;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.hero-spec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: rgba(243, 244, 246, 0.78);
+  margin-bottom: 0.85rem;
+}
+
+.hero-spec-close {
+  background: none;
+  border: 0;
+  color: rgba(243, 244, 246, 0.78);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hero-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.hero-spec-grid dt {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(243, 244, 246, 0.55);
+  margin-bottom: 0.2rem;
+}
+
+.hero-spec-grid dd {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.hero-spec-showroom-btn {
+  margin-top: 0.9rem;
+  width: 100%;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 0.5rem 0.75rem;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.hero-spec-showroom-btn:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hero-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.hero-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  opacity: 0;
+}
+
+.hero-pagination-count {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(229, 231, 235, 0.56);
+}
+
+.hero-pagination-count strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.hero-pagination-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hero-pagination-bar {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-pagination-bar--active {
+  background-color: #ffffff;
+}
+
+.hero-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.35rem 0;
+  color: transparent;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: border-color 180ms ease;
+}
+
+.hero-explore-btn:hover,
+.hero-explore-btn:focus-visible {
+  border-bottom-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-explore-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  opacity: 0;
+}
+
+.hero-status-error {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* On narrow portrait viewports where 16:9 side edges crop, render crisp responsive UI labels */
+@media (max-width: 767px) {
+  .hero-brand-lockup {
+    color: #f3f4f6;
+  }
+
+  .hero-brand-star {
+    opacity: 1;
+    color: #e5e7eb;
+  }
+
+  .hero-nav-links {
+    display: none;
+  }
+
+  .hero-icon-btn {
+    color: rgba(243, 244, 246, 0.88);
+  }
+
+  .hero-icon-btn svg {
+    opacity: 1;
+  }
+
+  .hero-pagination {
+    opacity: 1;
+  }
+
+  .hero-explore-btn {
+    color: #f3f4f6;
+    border-bottom-color: rgba(255, 255, 255, 0.48);
+  }
+
+  .hero-explore-btn svg {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-shine-idle {
+    animation: none;
+  }
+}
